@@ -1,0 +1,10 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import 'lenis/dist/lenis.css'
+import '@fontsource/poppins/latin-400.css'
+import '@fontsource/poppins/latin-500.css'
+import '@fontsource/playfair-display/latin-500.css'
+import '@fontsource/playfair-display/latin-500-italic.css'
+import '../style.css'
+import App from './App.jsx'
+createRoot(document.getElementById('root')).render(<App />)

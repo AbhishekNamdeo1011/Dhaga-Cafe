@@ -88,3 +88,30 @@
   .stitch {inset-inline: 12%}
   .event-list li {grid-template-columns: 4rem 1fr; gap: 1rem}
 }
+
+.display-title {font-size:clamp(3rem,5vw,6rem);line-height:1.08;letter-spacing:-.06em;margin:.9rem 0 1.7rem}
+.venue-shot {width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:3px}
+.featured,.guest {background:#f0e5d5}
+.picks {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,4rem)}
+.picks article {border-top:1px solid #ae9381;padding:1.3rem 0;display:flex;flex-direction:column;align-items:start}
+.picks h3,.dish-groups h3,.service-list h3 {font:500 clamp(1.45rem,2.2vw,2.6rem)/1.2 var(--serif);letter-spacing:-.035em}
+.picks p,.service-list p {line-height:1.8;color:var(--muted);margin:.8rem 0;max-width:43ch}
+.picks strong {color:var(--wine);margin-top:auto}
+.menu-spread {padding-top:2rem}
+.dish-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 5vw}
+.dish-groups h3 {color:var(--wine);margin-bottom:.6rem}
+.dish-groups dl>div {display:flex;gap:1rem;align-items:baseline;justify-content:space-between;border-bottom:1px dotted #bda994;padding:.65rem 0}
+.dish-groups dd {white-space:nowrap;font-variant-numeric:tabular-nums}
+.print-menu {margin-top:1.5rem;color:var(--wine)}
+.print-menu summary {cursor:pointer;width:fit-content;text-decoration:underline;text-underline-offset:4px}
+.print-menu img {width:min(100%,850px);margin:1rem auto;border:1px solid #dbccb9}
+.services {background:#f4e8d7}
+.service-list>div {padding:1.1rem 0;border-bottom:1px solid #c9b59f}
+.venue-grid {display:grid;grid-template-columns:1.25fr 1fr;gap:2rem}
+.venue-grid img {width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:3px}
+.venue-grid figcaption {margin-top:.5rem;font:italic 1.25rem var(--serif);color:var(--wine)}
+.rating strong {font:500 clamp(4.5rem,7vw,7rem)/1 var(--serif);color:var(--wine)}
+.rating strong span {font-size:.38em}
+.rating small {color:var(--muted)}
+.reserve-call {margin-top:1.3rem}
+@media(max-width:700px){.picks,.dish-groups{grid-template-columns:1fr}.picks{gap:0}.venue-grid{gap:1.2rem .8rem}.venue-grid img{aspect-ratio:1}.venue-grid figcaption{font-size:1rem}.navwrap nav.open{flex-wrap:wrap}}

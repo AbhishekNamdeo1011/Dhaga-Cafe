@@ -25,14 +25,16 @@ export default function Visit() {
           </a>
         </div>
       </div>
-      <iframe
-        className="venue-map"
-        title={visit.mapTitle}
-        loading="lazy"
-        src={'https://www.google.com/maps?output=embed&q=' + destination}
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-      />
+      <div className="map-frame">
+        <iframe
+          className="venue-map"
+          title={visit.mapTitle}
+          loading="lazy"
+          src={'https://www.google.com/maps?output=embed&q=' + destination}
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </div>
     </section>
   )
 }

@@ -307,12 +307,31 @@ em {
   border-radius: 99px;
   font-weight: 500;
 }
+.map-frame {
+  min-width: 0;
+  padding: clamp(8px, 1vw, 14px);
+  background: var(--paper);
+  border-radius: 8px;
+  outline: 1px dashed #b18770;
+  outline-offset: -5px;
+  box-shadow: 0 8px 24px #37081130;
+}
 .venue-map {
+  display: block;
   width: 100%;
   height: clamp(260px, 24vw, 385px);
-  border: 3px solid var(--paper);
-  border-radius: 4px;
+  border: 1px solid #c7b29b;
+  border-radius: 3px;
   background: var(--paper);
+  filter: saturate(0.2) sepia(0.38) hue-rotate(339deg) contrast(0.98);
+}
+.map-frame:focus-within {
+  outline: 2px solid var(--wine);
+}
+@media (forced-colors: active) {
+  .venue-map {
+    filter: none;
+  }
 }
 .footer-bar {
   display: flex;

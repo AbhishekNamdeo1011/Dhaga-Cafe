@@ -7,3 +7,84 @@
 @media(max-width:800px){.navwrap{padding:12px 5vw}nav{gap:1.2rem}.intro{padding:56px 5vw 76px}h1{font-size:clamp(3.8rem,8vw,5rem)}.stamp{width:72px;bottom:15px}.actions{gap:1.1rem}.cards{gap:1rem}}
 @media(max-width:640px){.brand img{width:38px;height:38px}.brand span{font-size:1.3rem}.navwrap{gap:12px}.location{margin-left:auto;padding:.55rem .9rem}.toggle{display:block;border-bottom:1px solid}.navwrap nav{display:none;position:absolute;left:0;right:0;top:100%;padding:20px 5vw;background:var(--paper);border-bottom:1px solid #d6cbbb;box-shadow:0 12px 18px #321b0d12}.navwrap nav.open{display:flex;justify-content:space-between}.hero{grid-template-columns:1fr}.intro{padding:45px 6vw 54px}.intro p{max-width:360px}.intro h1{font-size:clamp(4.2rem,15vw,6rem);margin:14px 0}.actions{margin-top:1.25rem}.thread{width:34%;left:auto;right:-15px;bottom:-8px}.hero-photo{min-height:300px}.stamp{left:auto;right:6%;top:-30px;transform:rotate(12deg)}.hero-photo figcaption{bottom:18px}.ribbon{padding:12px 0}.sectionhead{align-items:center}.sectionhead .textlink{font-size:.8rem}.menu-section{padding:48px 6vw}.cards{grid-template-columns:1fr;gap:1.8rem}.visit{grid-template-columns:1fr;gap:.5rem;padding:46px 6vw}.visit h2 br{display:none}footer .textlink{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+  padding: clamp(3.25rem, 6vw, 7rem) 6.6vw;
+}
+.editorial h2 {
+  font-size: clamp(2.8rem, 4.8vw, 5.5rem);
+  letter-spacing: -.055em;
+  line-height: 1.12;
+  margin: .8rem 0 1.35rem;
+}
+.body-copy, .questions p, .event-list li p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 49ch;
+}
+.body-copy + .body-copy {margin-top: 1rem}
+.story {background: #f0e5d5}
+.story-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(220px, 22vw, 360px);
+}
+.story-mark img {
+  width: clamp(132px, 12vw, 175px);
+  border-radius: 50%;
+  outline: 1px dashed var(--wine);
+  outline-offset: 9px;
+  transform: rotate(-5deg);
+}
+.stitch {
+  position: absolute;
+  z-index: -1;
+  inset: 28% 3%;
+  border: 1px solid #a16554;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}
+.stitch::after {
+  content: '';
+  position: absolute;
+  inset: -6px 8% 4px;
+  border: 1px dashed #aa7d67;
+  border-radius: inherit;
+  transform: rotate(30deg);
+}
+.notice {align-items: start}
+.notice .textlink {display: inline-block; margin-top: 1.4rem}
+.event-list li {
+  display: grid;
+  grid-template-columns: 5.3rem 1fr;
+  gap: 1.3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid #bfad98;
+}
+.event-list li:last-child, .questions details:last-child {border-bottom: 1px solid #bfad98}
+.event-list time {color: var(--wine); text-align: center; border-right: 1px dashed #bfad98; padding-right: 1rem; font-size: .82rem}
+.event-list strong {display: block; font: 500 2.65rem/1.1 var(--serif)}
+.event-list h3 {font-size: clamp(1.45rem, 2.1vw, 2.3rem); letter-spacing: -.035em}
+.event-list h3 a:hover {text-decoration: underline; text-underline-offset: 4px}
+.event-list li .event-host {font-size: .8rem; color: var(--wine)}
+.guide {align-items: start; border-top: 1px solid #d6cbbb}
+.questions details {border-top: 1px solid #bfad98}
+.questions summary {cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 0; font-weight: 500}
+.questions summary::-webkit-details-marker {display:none}
+.questions summary::after {content: '+'; color: var(--wine); font-size: 1.35rem}
+.questions details[open] summary::after {content: '−'}
+.questions p {padding-bottom: 1.25rem}
+.questions p a {text-decoration: underline; text-underline-offset: 3px; color: var(--wine)}
+@media (max-width: 700px) {
+  .editorial {grid-template-columns: 1fr; gap: 1.5rem; padding-inline: 6vw}
+  .story-mark {min-height: 170px}
+  .story-mark img {width: 108px}
+  .stitch {inset-inline: 12%}
+  .event-list li {grid-template-columns: 4rem 1fr; gap: 1rem}
+}

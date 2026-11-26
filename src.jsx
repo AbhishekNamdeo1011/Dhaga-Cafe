@@ -1,4 +1,4 @@
-﻿import React, {useEffect, useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
@@ -6,6 +6,7 @@ import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/playfair-display/latin-500.css'
 import '@fontsource/playfair-display/latin-500-italic.css'
+import {CafeStory, Noticeboard, VisitorGuide} from './Sections.jsx'
 import './style.css'
 
 const instagram='https://www.instagram.com/dhaaga_cafe/'
@@ -46,6 +47,9 @@ function App(){
  <figure className="hero-photo"><img fetchPriority="high" src="/assets/hero.jpg" alt="A barista pouring hot water over freshly ground coffee"/><figcaption><span className="line"/>The coffee ritual</figcaption><Stamp/></figure></section>
  <div className="ribbon" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><React.Fragment key={i}><span>Rooftop evenings</span><b>✳</b><span>Chai bun maska</span><b>✳</b><span>Coffee &amp; company</span><b>✳</b></React.Fragment>)}</div></div>
  <section id="menu" className="menu-section"><div className="reveal"><div className="eyebrow"><i/> FROM THE MENU</div><div className="sectionhead"><h2>At the <em>table.</em></h2><a className="textlink" href={menuUrl}>View full menu</a></div></div><div className="filters flex flex-wrap gap-2" aria-label="Filter menu highlights">{['All','Drinks','Savoury','Sweet'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="cards" aria-live="polite">{highlights.filter(x=>filter==='All'||filter===x.group).map(x=><article key={x.name}><div><img loading="lazy" src={'/assets/'+x.image+'.jpg'} alt={x.alt}/></div><small>{x.group}</small><h3>{x.name}</h3></article>)}</div></section>
+ <CafeStory />
+ <Noticeboard instagram={instagram} />
+ <VisitorGuide instagram={instagram} />
  <section id="visit" className="visit"><div className="reveal"><div className="eyebrow"><i/> VIDYA NAGAR, BHOPAL</div><h2>Meet us on<br/>the <em>rooftop.</em></h2></div><div className="visitdetails"><address>Plot 131, Sector B, Vidya Nagar<br/>Opposite Barkatullah University<br/>Narmadapuram Road, Bhopal</address><a href="tel:+918839172225">+91 88391 72225</a><a className="btn light" href={maps}><Pin/> Get directions</a></div></section></main><footer className="flex items-center justify-between flex-wrap gap-5"><Brand/><a className="textlink" href={instagram}>Instagram · @dhaaga_cafe</a></footer></div>
 }
 createRoot(document.getElementById('root')).render(<App/>)

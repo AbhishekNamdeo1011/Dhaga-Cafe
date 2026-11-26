@@ -19,3 +19,4 @@ A dish can have one numeric price or an array of prices in the order shown in it
 Use `npm ci` once, then `npm run dev` for local preview. Run `npm run build` to generate the active café's site in `dist/`.
 
 Each build contains one café. When hosting a separate client website, deploy its build to that client's own hosting project. The existing `.openai/hosting.json` identifies the Dhaaga site.
+# Dhaga-Cafe

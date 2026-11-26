@@ -29,13 +29,15 @@ export default function App() {
         <Gallery />
         <Guests />
         <Reservations />
-        <Visit />
       </main>
-      <footer className="flex items-center justify-between flex-wrap gap-5">
-        <Brand />
-        <a className="textlink" href="#top">
-          {cafe.ui.back}
-        </a>
+      <footer>
+        <Visit />
+        <div className="footer-bar">
+          <Brand />
+          <a className="textlink" href="#top">
+            {cafe.ui.back}
+          </a>
+        </div>
       </footer>
     </div>
   )

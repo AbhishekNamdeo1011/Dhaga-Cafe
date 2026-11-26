@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --header-height: 58px;
   --paper: #faf4e9;
   --wine: #680e19;
   --ink: #30231e;
@@ -50,17 +51,17 @@ header {
   justify-content: space-between;
   max-width: 1680px;
   margin: auto;
-  padding: 14px 5.3vw;
+  height: calc(var(--header-height) - 1px);
+  padding: 0 5.3vw;
 }
 .brand img {
   width: 46px;
   height: 46px;
   border-radius: 50%;
 }
-.brand span {
-  font: 500 1.55rem var(--serif);
-  letter-spacing: -0.055em;
-  color: var(--wine);
+.brand {
+  display: inline-flex;
+  align-items: center;
 }
 nav {
   display: flex;
@@ -100,16 +101,27 @@ nav a:hover,
 .toggle {
   display: none;
 }
+.opening {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+}
 .hero {
+  flex: 1;
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   max-width: 1920px;
-  margin: auto;
+  margin: 0 auto;
 }
 .intro {
   position: relative;
   background: radial-gradient(ellipse at 100% 85%, #f1e2cb70, transparent 73%);
-  padding: clamp(64px, 6.5vw, 115px) 5vw clamp(75px, 7vw, 125px) 6.6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 5svh, 58px) 5vw clamp(30px, 7svh, 76px) 6.6vw;
   overflow: hidden;
 }
 .eyebrow {
@@ -135,7 +147,7 @@ h3 {
   font-weight: 500;
 }
 h1 {
-  font-size: clamp(4.6rem, 7.45vw, 9rem);
+  font-size: clamp(3.5rem, min(7.45vw, 13svh), 9rem);
   line-height: 1.04;
   letter-spacing: -0.068em;
   margin: 1.5rem 0 1.4rem;
@@ -151,6 +163,10 @@ em {
   font-size: 1rem;
 }
 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
   margin-top: 2rem;
   position: relative;
   z-index: 1;
@@ -172,7 +188,7 @@ em {
 }
 .hero-photo {
   position: relative;
-  min-height: 100%;
+  min-height: 0;
   background: #45382f;
 }
 .hero-photo > img {
@@ -259,7 +275,8 @@ em {
   gap: 8vw;
   background: var(--wine);
   color: var(--paper);
-  padding: 5.5vw 6.6vw;
+  align-items: center;
+  padding: clamp(36px, 4.5vw, 78px) 6.6vw;
 }
 .visit em,
 .visit .eyebrow {
@@ -280,8 +297,28 @@ em {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-footer {
-  padding: 1.6rem 5.3vw;
+.directions {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 1.3rem;
+  color: var(--wine);
+  background: var(--paper);
+  border-radius: 99px;
+  font-weight: 500;
+}
+.venue-map {
+  width: 100%;
+  height: clamp(260px, 24vw, 385px);
+  border: 3px solid var(--paper);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 6.6vw;
 }
 .motion .reveal {
   opacity: 0;
@@ -296,13 +333,13 @@ footer {
 }
 @media (max-width: 800px) {
   .navwrap {
-    padding: 12px 5vw;
+    padding: 0 5vw;
   }
   nav {
     gap: 1.2rem;
   }
   .intro {
-    padding: 56px 5vw 76px;
+    padding: 4svh 5vw;
   }
   h1 {
     font-size: clamp(3.8rem, 8vw, 5rem);
@@ -320,8 +357,8 @@ footer {
     width: 38px;
     height: 38px;
   }
-  .brand span {
-    font-size: 1.3rem;
+  :root {
+    --header-height: 50px;
   }
   .navwrap {
     gap: 12px;
@@ -350,16 +387,17 @@ footer {
     justify-content: space-between;
   }
   .hero {
+    grid-template-rows: auto 1fr;
     grid-template-columns: 1fr;
   }
   .intro {
-    padding: 45px 6vw 54px;
+    padding: clamp(16px, 3svh, 30px) 6vw;
   }
   .intro p {
     max-width: 360px;
   }
   .intro h1 {
-    font-size: clamp(4.2rem, 15vw, 6rem);
+    font-size: clamp(3rem, min(14vw, 9svh), 4.5rem);
     margin: 14px 0;
   }
   .actions {
@@ -372,7 +410,7 @@ footer {
     bottom: -8px;
   }
   .hero-photo {
-    min-height: 300px;
+    min-height: 85px;
   }
   .stamp {
     left: auto;
@@ -391,8 +429,8 @@ footer {
   }
   .visit {
     grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 46px 6vw;
+    gap: 1.8rem;
+    padding: 36px 6vw;
   }
   .visit h2 br {
     display: none;
@@ -579,4 +617,15 @@ footer {
   .navwrap nav.open {
     flex-wrap: wrap;
   }
+}
+
+@media (min-width: 641px) and (max-height: 520px) {
+  .intro { padding: 12px 4vw; }
+  .intro h1 { font-size: clamp(2.4rem, 10svh, 3.6rem); margin: 6px 0; }
+  .intro p { font-size: 1rem; line-height: 1.4; }
+  .actions { margin-top: 10px; gap: 12px 18px; }
+  .actions .btn { padding: .55rem 1rem; }
+  .ribbon { padding: 6px 0; }
+  .thread { width: 25%; }
+  .stamp { bottom: 10px; width: 62px; }
 }

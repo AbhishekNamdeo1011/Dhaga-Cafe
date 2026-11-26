@@ -136,6 +136,8 @@ export default {
     ],
     phone: '+918839172225',
     phoneDisplay: '+91 88391 72225',
+    directionsLabel: 'Get directions',
+    mapTitle: 'Dhaaga Caf\u00e9 on Google Maps',
     hours: 'Daily · 2 pm to 11 pm',
   },
 }

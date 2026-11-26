@@ -4,7 +4,7 @@ import { Stamp, Thread } from '../components/Artwork.jsx'
 export default function Hero() {
   const { hero, images } = cafe
   return (
-    <>
+    <div className="opening">
       <section className="hero" id="cafe">
         <div className="intro">
           <div className="eyebrow">
@@ -17,7 +17,7 @@ export default function Hero() {
             <em>{hero.accent}</em>
           </h1>
           <p>{hero.description}</p>
-          <div className="actions flex flex-wrap items-center gap-7">
+          <div className="actions">
             <a className="btn" href="#menu">
               {hero.menuLink}
             </a>
@@ -52,6 +52,6 @@ export default function Hero() {
           )}
         </div>
       </div>
-    </>
+    </div>
   )
 }
